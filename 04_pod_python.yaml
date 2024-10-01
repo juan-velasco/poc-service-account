@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-native-app
+  labels:
+    app: pod-native-app
+spec:
+  serviceAccountName: pod-native-sa
+  containers:
+    - name: linux
+      image: poc-sa:latest
+      imagePullPolicy: Never # nos aseguramos que no se descargue la imagen de "remotos" y use la local
+      resources:
+        limits:
+          memory: "128Mi"
+          cpu: "200m"
+        requests:
+          memory: "64Mi"
+          cpu: "100m"
+      ports:
+      - containerPort: 8000

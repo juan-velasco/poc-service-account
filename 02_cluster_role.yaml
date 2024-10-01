@@ -1,0 +1,36 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pod-native-cr
+  labels:
+    app: native-app
+rules:
+  - apiGroups:
+      - ''
+      - apps
+      - autoscaling
+      - batch
+    resources:
+      - services
+      - pods
+      - pods/log
+      - pods/exec
+      - namespaces
+      - replicationcontrollers
+      - daemonsets.apps
+      - deployments
+      - replicasets
+      - statefulsets
+      - horizontalpodautoscalers
+      - cronjobs
+      - jobs
+      - daemonsets
+    verbs:
+      - create
+      - watch
+      - get
+      - list
+      - update
+      - patch
+      - delete
+      - deletecollection
