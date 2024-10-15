@@ -10,6 +10,7 @@ rules:
       - apps
       - autoscaling
       - batch
+      - networking.k8s.io # Necesario para ingresses
     resources:
       - services
       - pods
@@ -25,6 +26,7 @@ rules:
       - cronjobs
       - jobs
       - daemonsets
+      - ingresses
     verbs:
       - create
       - watch
