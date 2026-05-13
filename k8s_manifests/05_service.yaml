@@ -3,11 +3,11 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: pod-native-app
-  name: poc-sa-svc
+    app: agent-app
+  name: poc-agent-svc
 spec:
   ports:
     - name: uvicorn
       port: 8000
   selector:
-    app: pod-native-app
+    app: agent-api
