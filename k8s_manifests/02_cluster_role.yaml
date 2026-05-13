@@ -3,7 +3,7 @@ kind: ClusterRole
 metadata:
   name: pod-native-cr
   labels:
-    app: native-app
+    app: agent-app
 rules:
   - apiGroups:
       - ''
@@ -18,7 +18,6 @@ rules:
       - pods/exec
       - namespaces
       - replicationcontrollers
-      - daemonsets.apps
       - deployments
       - replicasets
       - statefulsets

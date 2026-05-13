@@ -21,3 +21,11 @@ También es posible generar los .yaml e invocar al CLI desde cualquier lenguaje 
 5. A continuación, subirá la imagen a un container registry, que puede ser externo o estar en el mismo clúster de Kubernetes.
 6. El job realizará el despliegue de la imagen dentro de su mismo clúster, obteniendo ésta desde el container registry.
 7. La puesta en producción, al menos en este ejemplo es mediante un deployment. También se hace uso de un ingress para exponer la imagen mediante el protocolo HTTP(s).
+
+### Puesta en marcha
+1. Debemos tener el secret llamado dockerhub-credentials creado en el namespace default (cambiaremos la ruta del config según corresponda):
+```
+kubectl create secret generic dockerhub-credentials \
+  --from-file=config.json=$HOME/dockerhub/config.json \
+  --namespace=default
+  ```

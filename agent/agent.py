@@ -6,7 +6,7 @@ import string
 
 app = FastAPI()
 
-
+# Muestra el listado de pods en el namespace default, mostrando su IP, namespace y nombre.
 @app.get("/pod/list")
 async def get_all_pods():
     try:
@@ -32,7 +32,8 @@ async def get_all_pods():
 
     return pods
 
-
+# Crea un pod con la imagen de nginx:latest, con un puerto expuesto en el 80 y un nombre aleatorio. 
+# El pod se crea en el namespace default
 @app.post("/pod/nginx")
 async def create_nginx_pod():
     try:
@@ -72,8 +73,6 @@ async def create_nginx_pod():
 
 # Crea una imagen con un job de Kubernetes usando Kaniko y la sube a un registro de contenedores
 # a continuación, crea un deployment con la imagen creada, un service y un ingress para acceder al pod
-
-
 @app.post("/image/nginx")
 async def create_nginx_image():
     try:
@@ -100,14 +99,14 @@ async def create_nginx_image():
                             image="gcr.io/kaniko-project/executor:debug",
                             args=[
                                 "--context=git://github.com/juan-velasco/poc_kaniko.git",
-                                f"--destination=docker.iti.upv.es/jvelasco/poc_kaniko_images:latest"
+                                f"--destination=jvelascoiti/poc_kaniko_images:latest"
                             ],
                             volume_mounts=[client.V1VolumeMount(
                                 mount_path="/kaniko/.docker", name="kaniko-secret")],
                         )
                     ],
                     volumes=[client.V1Volume(name="kaniko-secret", secret=client.V1SecretVolumeSource(
-                        secret_name="regcred", items=[client.V1KeyToPath(key=".dockerconfigjson", path="config.json")]))],
+                        secret_name="dockerhub-credentials", items=[client.V1KeyToPath(key="config.json", path="config.json")]))],
                     restart_policy="Never"
                 )
             ),
@@ -145,7 +144,7 @@ async def create_nginx_image():
                     containers=[
                         client.V1Container(
                             name="nginx",
-                            image="docker.iti.upv.es/jvelasco/poc_kaniko_images:latest",
+                            image="jvelascoiti/poc_kaniko_images:latest",
                             ports=[client.V1ContainerPort(container_port=80)]
                         )
                     ]
